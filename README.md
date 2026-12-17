@@ -14,3 +14,9 @@ dsh plugin --profile desktop add "file:$PWD/yesgo-dsh-test-0.1.0.tgz"
 ```sh
 dsh plugin --profile desktop remove yesgo-dsh-test
 ```
+
+## 发布
+
+推送到 main 只运行测试和打包检查。首次发布由维护者在本地登录 npm 后执行。之后在 npm 包的 Settings → Trusted Publisher 中选择 GitHub Actions，填入 og-liu、yesgo-dsh-test、publish.yml，环境名留空，允许直接发布。
+
+后续版本先更新 package.json 的版本并推送到 main。打开 GitHub Actions → Publish to npm → Run workflow，选择 main，填写与清单一致的新版本号。工作流使用 GitHub OIDC 身份，无需配置 NPM_TOKEN。已发布版本不可复用。
