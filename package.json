@@ -1,6 +1,6 @@
 {
   "name": "yesgo-dsh-test",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "在 DeepSeek Harness 侧栏打开测试界面",
   "type": "module",
   "license": "UNLICENSED",

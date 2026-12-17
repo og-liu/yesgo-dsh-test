@@ -2,11 +2,17 @@
 
 在 DSH 桌面端点击侧栏的“测试插件”，主区域显示“测试界面”。无需模型、API Key 或业务服务。
 
-首次启动 DSH 后完全退出，使用桌面端自带的 dsh 命令行，在本项目目录安装本地包。
+首次启动 DSH 后完全退出，使用桌面端自带的 dsh 命令行从 npm 安装。
 
 ```sh
-npm pack
-dsh plugin --profile desktop add "file:$PWD/yesgo-dsh-test-0.1.0.tgz"
+dsh plugin --profile desktop add yesgo-dsh-test
+```
+
+如需测试本地源码，可在项目目录中用以下命令安装本地包（macOS 或 Linux）。
+
+```sh
+archive=$(npm pack --silent)
+dsh plugin --profile desktop add "file:$PWD/$archive"
 ```
 
 重新启动并检查页面。完全退出后执行以下命令，重新打开后检查入口已消失。
